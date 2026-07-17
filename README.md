@@ -25,6 +25,7 @@ DocumentationAgent -> DiagnosticAgent -> ChecklistAgent -> VisionAgent -> Critic
 ### Pipeline flow
 
 ```
+```
 User: "Run the full PDI process for case_id VEH-002"
         |
         v
