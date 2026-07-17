@@ -1,0 +1,7 @@
+google-adk
+litellm==1.72.6
+python-dotenv
+ultralytics 
+huggingface_hub
+
+# ollama pull granite3.3:2b

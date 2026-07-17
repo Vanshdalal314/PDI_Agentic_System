@@ -1,0 +1,17 @@
+{
+  "codes": {
+    "P0301": {"description": "Cylinder 1 Misfire Detected", "severity": "high", "system": "engine"},
+    "P0171": {"description": "System Too Lean (Bank 1)", "severity": "medium", "system": "engine"},
+    "P0420": {"description": "Catalyst System Efficiency Below Threshold", "severity": "medium", "system": "emissions"},
+    "P0128": {"description": "Coolant Thermostat Below Regulating Temperature", "severity": "low", "system": "cooling"},
+    "P0AA6": {"description": "Hybrid/EV Battery Isolation Fault", "severity": "critical", "system": "high_voltage_battery"},
+    "P0A80": {"description": "Replace Hybrid/EV Battery Pack", "severity": "critical", "system": "high_voltage_battery"},
+    "P0562": {"description": "System Voltage Low", "severity": "medium", "system": "electrical"},
+    "C0035": {"description": "Left Front Wheel Speed Sensor Circuit", "severity": "medium", "system": "abs"},
+    "P0442": {"description": "Evaporative Emission System Leak Detected (Small Leak)", "severity": "low", "system": "emissions"},
+    "P0300": {"description": "Random/Multiple Cylinder Misfire Detected", "severity": "high", "system": "engine"},
+    "P0A0F": {"description": "Hybrid/EV Battery Pack Deteriorated", "severity": "critical", "system": "high_voltage_battery"},
+    "B1318": {"description": "Battery Voltage Low", "severity": "medium", "system": "electrical"},
+    "C1201": {"description": "ABS Control Module Malfunction", "severity": "high", "system": "abs"}
+  }
+}

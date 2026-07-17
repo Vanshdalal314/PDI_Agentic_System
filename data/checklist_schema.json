@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "description": "Pre-Delivery Inspection checklist schema. 'applies_to' controls branching: 'all', 'ice_only', or 'ev_only'.",
+  "categories": [
+    {
+      "category_id": "DOC",
+      "category_name": "Documentation & Identification",
+      "items": [
+        {"item_id": "DOC-01", "description": "VIN matches invoice and registration documents", "check_type": "data_match", "applies_to": "all", "requires_photo": false},
+        {"item_id": "DOC-02", "description": "Engine/motor number matches records", "check_type": "data_match", "applies_to": "all", "requires_photo": false},
+        {"item_id": "DOC-03", "description": "Variant, trim, color, and optional features match order", "check_type": "data_match", "applies_to": "all", "requires_photo": false},
+        {"item_id": "DOC-04", "description": "Owner's manual, warranty card, service booklet, spare key present", "check_type": "presence_check", "applies_to": "all", "requires_photo": false}
+      ]
+    },
+    {
+      "category_id": "EXT",
+      "category_name": "Exterior Inspection",
+      "items": [
+        {"item_id": "EXT-01", "description": "Body panels free of dents, scratches, paint defects", "check_type": "visual", "applies_to": "all", "requires_photo": true},
+        {"item_id": "EXT-02", "description": "Panel gaps even and consistent", "check_type": "visual", "applies_to": "all", "requires_photo": true},
+        {"item_id": "EXT-03", "description": "Glass (windshield, windows, mirrors) free of cracks/chips", "check_type": "visual", "applies_to": "all", "requires_photo": true},
+        {"item_id": "EXT-04", "description": "Tire brand, tread condition, and pressure correct (incl. spare)", "check_type": "visual+data", "applies_to": "all", "requires_photo": true},
+        {"item_id": "EXT-05", "description": "Headlights, tail lights, indicators, fog lights, reverse lights, brake lights functional", "check_type": "functional", "applies_to": "all", "requires_photo": false},
+        {"item_id": "EXT-06", "description": "Wipers and washer fluid spray functional", "check_type": "functional", "applies_to": "all", "requires_photo": false},
+        {"item_id": "EXT-07", "description": "Door and boot seals intact, no water ingress risk", "check_type": "visual", "applies_to": "all", "requires_photo": true},
+        {"item_id": "EXT-08", "description": "Badging and trim correctly fitted per variant", "check_type": "visual", "applies_to": "all", "requires_photo": true}
+      ]
+    },
+    {
+      "category_id": "PWR",
+      "category_name": "Powertrain Fluids/Battery (branches by vehicle type)",
+      "items": [
+        {"item_id": "PWR-01", "description": "Engine oil level correct", "check_type": "data_match", "applies_to": "ice_only", "requires_photo": false},
+        {"item_id": "PWR-02", "description": "Coolant level correct", "check_type": "data_match", "applies_to": "ice_only", "requires_photo": false},
+        {"item_id": "PWR-03", "description": "Belts show no excess wear", "check_type": "visual", "applies_to": "ice_only", "requires_photo": true},
+        {"item_id": "PWR-04", "description": "No visible fuel/oil leaks", "check_type": "visual", "applies_to": "ice_only", "requires_photo": true},
+        {"item_id": "PWR-05", "description": "High-voltage battery state of charge within delivery range", "check_type": "data_match", "applies_to": "ev_only", "requires_photo": false},
+        {"item_id": "PWR-06", "description": "Charging port and cap function correctly, no damage", "check_type": "visual+functional", "applies_to": "ev_only", "requires_photo": true},
+        {"item_id": "PWR-07", "description": "No high-voltage system fault codes present", "check_type": "diagnostic", "applies_to": "ev_only", "requires_photo": false},
+        {"item_id": "PWR-08", "description": "Brake fluid level correct", "check_type": "data_match", "applies_to": "all", "requires_photo": false},
+        {"item_id": "PWR-09", "description": "Power steering / washer fluid level correct", "check_type": "data_match", "applies_to": "all", "requires_photo": false},
+        {"item_id": "PWR-10", "description": "Battery (12V) terminals clean, charge level acceptable", "check_type": "data_match", "applies_to": "all", "requires_photo": false}
+      ]
+    },
+    {
+      "category_id": "INT",
+      "category_name": "Interior Inspection",
+      "items": [
+        {"item_id": "INT-01", "description": "Upholstery/dashboard free of damage, stains, missing trim", "check_type": "visual", "applies_to": "all", "requires_photo": true},
+        {"item_id": "INT-02", "description": "Infotainment, climate control, power windows, central locking, horn functional", "check_type": "functional", "applies_to": "all", "requires_photo": false},
+        {"item_id": "INT-03", "description": "Dashboard warning lights illuminate then clear on ignition self-test", "check_type": "functional", "applies_to": "all", "requires_photo": false},
+        {"item_id": "INT-04", "description": "Seatbelts function and retract properly", "check_type": "functional", "applies_to": "all", "requires_photo": false},
+        {"item_id": "INT-05", "description": "Odometer reading is minimal (pre-delivery test distance only)", "check_type": "data_match", "applies_to": "all", "requires_photo": false}
+      ]
+    },
+    {
+      "category_id": "UND",
+      "category_name": "Under-Vehicle & Mechanical",
+      "items": [
+        {"item_id": "UND-01", "description": "No fluid leaks visible from underneath", "check_type": "visual", "applies_to": "all", "requires_photo": true},
+        {"item_id": "UND-02", "description": "Exhaust system undamaged and properly mounted", "check_type": "visual", "applies_to": "ice_only", "requires_photo": true},
+        {"item_id": "UND-03", "description": "Suspension components show no visible damage", "check_type": "visual", "applies_to": "all", "requires_photo": true},
+        {"item_id": "UND-04", "description": "Spare tire, jack, and tools present and correctly stowed", "check_type": "presence_check", "applies_to": "all", "requires_photo": false}
+      ]
+    },
+    {
+      "category_id": "DRV",
+      "category_name": "Functional Test Drive",
+      "items": [
+        {"item_id": "DRV-01", "description": "Engine/motor runs without unusual noise, idle stable", "check_type": "functional", "applies_to": "all", "requires_photo": false},
+        {"item_id": "DRV-02", "description": "Brakes (incl. parking brake) engage properly", "check_type": "functional", "applies_to": "all", "requires_photo": false},
+        {"item_id": "DRV-03", "description": "Steering response correct, no pulling to one side", "check_type": "functional", "applies_to": "all", "requires_photo": false},
+        {"item_id": "DRV-04", "description": "Gear shifts smooth (manual/automatic/single-speed)", "check_type": "functional", "applies_to": "all", "requires_photo": false},
+        {"item_id": "DRV-05", "description": "All gauges read correctly during drive", "check_type": "functional", "applies_to": "all", "requires_photo": false}
+      ]
+    },
+    {
+      "category_id": "DIAG",
+      "category_name": "Diagnostic Scan",
+      "items": [
+        {"item_id": "DIAG-01", "description": "No unexpected stored fault codes (OBD-II or manufacturer tool)", "check_type": "diagnostic", "applies_to": "all", "requires_photo": false},
+        {"item_id": "DIAG-02", "description": "Software/firmware versions up to date", "check_type": "data_match", "applies_to": "all", "requires_photo": false}
+      ]
+    },
+    {
+      "category_id": "FIN",
+      "category_name": "Final Cleaning & Touch-Up",
+      "items": [
+        {"item_id": "FIN-01", "description": "Protective films, factory stickers, transit coverings removed", "check_type": "visual", "applies_to": "all", "requires_photo": true},
+        {"item_id": "FIN-02", "description": "Exterior washed, interior vacuumed/detailed", "check_type": "visual", "applies_to": "all", "requires_photo": true},
+        {"item_id": "FIN-03", "description": "Dealer-installed accessories fitted per order", "check_type": "data_match", "applies_to": "all", "requires_photo": false}
+      ]
+    }
+  ]
+}

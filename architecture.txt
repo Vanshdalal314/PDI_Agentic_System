@@ -1,0 +1,76 @@
+                                        User: "Run the full PDI process for case_id VEH-002"
+                                                                │
+                                                                ▼
+                                ┌─────────────────────────────────────────────────────────────────┐
+                                │ ① DocumentationAgent  (Ollama / Qwen3)                          │
+                                │    Tool: check_document_match(case_id)                          │
+                                │    Reads: vehicles.json                                         │
+                                │    Checks: VIN match, engine number match, variant/color        │
+                                │            match, ordered vs delivered features, required       │
+                                │            documents present, odometer reading                  │
+                                │    Output → state["documentation_findings"]                     │
+                                └─────────────────────────────────────────────────────────────────┘
+                                                                │
+                                                                ▼
+                                ┌─────────────────────────────────────────────────────────────────┐
+                                │ ② DiagnosticAgent  (Ollama / Qwen3)                             │
+                                │    Tool: get_obd_scan_result(case_id)                           │
+                                │    Reads: vehicles.json (fault codes) + obd_codes.json          │
+                                │           (code → meaning/severity lookup)                      │
+                                │    Checks: Are there any stored fault codes? What do they       │
+                                │            mean? How severe?                                    │
+                                │    Output → state["diagnostic_findings"]                        │
+                                └─────────────────────────────────────────────────────────────────┘
+                                                                │
+                                                                ▼
+                                ┌─────────────────────────────────────────────────────────────────┐
+                                │ ③ ChecklistAgent  (Ollama / Qwen3)                              │
+                                │    Tool 1: get_applicable_checklist(case_id)                    │
+                                │      Reads: checklist_schema.json + vehicles.json (vehicle_type)│
+                                │      → filters the full 9-category checklist down to only       │
+                                │        items that apply (branches ICE vs EV)                    │
+                                │    Tool 2: evaluate_fluid_and_battery_checks(case_id)           │
+                                │      Reads: vehicles.json                                       │
+                                │      → pass/fail on fluid levels (ICE) or battery SoC (EV)      │
+                                │    Output → state["checklist_findings"]                         │
+                                └─────────────────────────────────────────────────────────────────┘
+                                                                │
+                                                                ▼
+                                ┌─────────────────────────────────────────────────────────────────┐
+                                │ ④ VisionAgent  (Ollama / Qwen3 + local YOLOv11n detection tool) │
+                                │    Tool: analyze_vehicle_images(case_id)                        │
+                                │    Reads: data/sample_images/ (via CASE_IMAGE_MAP)              │
+                                │    Job: The YOLOv11n model does the actual image analysis       │
+                                │         inside the tool -- the agent itself never "sees" the    │
+                                │         image, it only interprets the model's structured        │
+                                │         detections (damage type, confidence, bounding box)      │
+                                │         and reports them in plain language                      │
+                                │    Checks: Visible exterior damage (dents, scratches, panel     │
+                                │            misalignment) against EXT-01/EXT-02/EXT-03           │
+                                │    Output → state["vision_findings"]                            │
+                                └─────────────────────────────────────────────────────────────────┘
+                                                                │
+                                                                ▼
+                                ┌─────────────────────────────────────────────────────────────────┐
+                                │ ⑤ CriticAgent  (Ollama / Qwen3)                                 │
+                                │    No tools -- pure reasoning step.                             │
+                                │    Reads (via state injection): documentation_findings +        │
+                                │           diagnostic_findings + checklist_findings +            │
+                                │           vision_findings                                       │
+                                │    Job: Cross-reference all four, decide overall PASS/FAIL,     │
+                                │         classify each issue as safety-critical vs minor,        │
+                                │         flag any check that's missing/incomplete rather than    │
+                                │         silently treating it as a pass                          │
+                                │    Output → state["critic_verdict"]  (starts with VERDICT X)    │
+                                └─────────────────────────────────────────────────────────────────┘
+                                                                │
+                                                                ▼
+                                ┌──────────────────────────────────────────────────────────────────┐
+                                │ ⑥ ReportAgent  (Ollama / Qwen3)                                  │
+                                │    No tools -- pure formatting step.                             │
+                                │    Reads: critic_verdict                                         │
+                                │    Job: Produce the final structured report a technician         │
+                                │         would read -- Overall Result, Summary, Issues Found      │
+                                │         (grouped by area, including Vision), Recommendation      │
+                                │    Output → state["final_report"]  ← shown to the user           │
+                                └──────────────────────────────────────────────────────────────────┘

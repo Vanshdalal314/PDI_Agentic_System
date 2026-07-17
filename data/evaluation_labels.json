@@ -1,0 +1,17 @@
+{
+  "labels": [
+    {"case_id": "VEH-001", "ground_truth_verdict": "PASS", "notes": "Clean case, no defects injected"},
+    {"case_id": "VEH-002", "ground_truth_verdict": "FAIL", "notes": "Missing sunroof feature + low coolant"},
+    {"case_id": "VEH-003", "ground_truth_verdict": "PASS", "notes": "Clean EV case, no defects injected"},
+    {"case_id": "VEH-004", "ground_truth_verdict": "FAIL", "notes": "VIN mismatch + missing warranty card + low SoC + critical fault code"},
+    {"case_id": "VEH-005", "ground_truth_verdict": "FAIL", "notes": "High odometer reading + misfire fault code"},
+    {"case_id": "VEH-006", "ground_truth_verdict": "PASS", "notes": "Clean ICE case, no defects injected"},
+    {"case_id": "VEH-007", "ground_truth_verdict": "PASS", "notes": "Clean EV case, no defects injected"},
+    {"case_id": "VEH-008", "ground_truth_verdict": "FAIL", "notes": "Missing spare key document"},
+    {"case_id": "VEH-009", "ground_truth_verdict": "FAIL", "notes": "Low brake fluid + medium severity fault code"},
+    {"case_id": "VEH-010", "ground_truth_verdict": "FAIL", "notes": "Charging port fault (EV)"},
+    {"case_id": "VEH-011", "ground_truth_verdict": "FAIL", "notes": "Catalyst efficiency fault code (medium severity)"},
+    {"case_id": "VEH-012", "ground_truth_verdict": "FAIL", "notes": "Critical EV battery pack fault code"},
+    {"case_id": "VEH-013", "ground_truth_verdict": "PASS", "notes": "Clean ICE case, no defects injected"}
+  ]
+}
