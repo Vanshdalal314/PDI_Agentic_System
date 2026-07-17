@@ -1,4 +1,3 @@
-```markdown
 # Agentic AI Car PDI (Pre-Delivery Inspection) System
 
 A multi-agent system that automates the Pre-Delivery Inspection process for
@@ -11,7 +10,6 @@ tool orchestration, by design -- see "Design Decisions" below), all on
 **Ollama/Qwen3** (chosen for reliable tool calling on modest hardware,
 4GB VRAM):
 
-```
 DocumentationAgent -> DiagnosticAgent -> ChecklistAgent -> VisionAgent -> CriticAgent -> ReportAgent
 ```
 
